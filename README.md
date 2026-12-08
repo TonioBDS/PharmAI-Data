@@ -26,6 +26,7 @@ travel/
   publish.mjs        assemblage de data/ en travel.json.gz ; check.mjs : contrôles
   cdc/ diplomatie/ ecdc/ climate/   lecture de chaque source, correspondances et libellés
   data/              données relues, publiées à la fusion
+vaccins/             calendrier.json (édition du calendrier vaccinal suivie par l'app), veille de parution
 scripts/             contrôles, manifeste, signature, alertes, état
 status.json          date du dernier contrôle réussi de chaque donnée
 ```
@@ -67,7 +68,12 @@ Données de voyage (`travel/known.json`) :
 - **Échec d'une tâche** : un ticket « Alerte : … » est ouvert (le propriétaire est mentionné,
   GitHub lui écrit), commenté aux échecs suivants, refermé à la première réussite.
 - **Veille du dimanche** : alerte si le catalogue n'a pas été contrôlé avec succès depuis 15 jours,
-  ou le relevé de voyage depuis 40 jours (tâche suspendue, par exemple).
+  ou le relevé de voyage depuis 40 jours, ou le calendrier vaccinal depuis 20 jours (tâche
+  suspendue, par exemple).
+- **Calendrier vaccinal** (chaque lundi) : alerte si la page officielle annonce une édition ou un
+  document plus récent que `vaccins/calendrier.json`. Les règles restent dans l'app
+  (`src/domain/vaccines.ts` de PharmAI-App) et se mettent à jour à la main ; une fois l'app
+  corrigée, mettre à jour `calendrier.json` : l'alerte se referme au contrôle suivant.
 - **Suspension par GitHub** : les tâches planifiées d'un dépôt public sont suspendues après
   60 jours sans activité. Chaque contrôle réussi enregistre sa date dans `status.json`, ce qui
   compte comme activité.
