@@ -1,0 +1,6 @@
+{
+  "version": "2026",
+  "pdf": "https://sante.gouv.fr/IMG/pdf/2026_07_calendrier_vaccinal-2026_a4_93p_v11.pdf",
+  "page": "https://www.sante.fr/le-calendrier-des-vaccinations",
+  "note": "Édition du calendrier vaccinal suivie par l'app PharmAI (CALENDAR_VERSION dans src/domain/vaccines.ts de PharmAI-App). À mettre à jour à la main, en même temps que les règles de l'app."
+}
