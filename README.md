@@ -6,7 +6,7 @@ contrôlées et signées automatiquement, puis téléchargées par les télépho
 
 | Donnée | Contenu | Mise à jour |
 | --- | --- | --- |
-| `catalog-fr.db.gz` | Catalogue des médicaments vendus en France (boîtes, codes, substances, génériques) | chaque lundi, automatique si les contrôles passent |
+| `catalog-fr.db.gz` | Catalogue des médicaments vendus en France (boîtes, codes, substances, génériques), plus les codes de tubes d'homéopathie partagés par les utilisateurs de l'app | chaque lundi, automatique si les contrôles passent |
 | `travel.json.gz` | Informations santé par destination (244 pays et territoires) : alertes, vaccins, paludisme, fièvre jaune, maladies, moustiques et tiques en Europe, climat mois par mois, liste de bagages santé, rubrique Santé de France Diplomatie | chaque mois, publiée après relecture d'une pull request |
 
 Les fichiers publiés sont dans la publication
