@@ -18,6 +18,11 @@
  * Licence des données : mentionner la source et la date de mise à jour, ne pas
  * les altérer. La date de génération est stockée dans la table meta.
  *
+ * Codes partagés (homéopathie unitaire) : les codes des tubes 34001… à 34005… ne sont pas dans
+ * la BDPM. Les téléphones qui ont reconnu un tube les envoient au serveur central PharmAI
+ * (avec l'accord de l'utilisateur), qui publie les couples confirmés « code → CIS, dilution »
+ * (`--codes-url`). Ils sont ajoutés aux présentations après vérification (voir addSharedCodes).
+ *
  * Note : la BDPM devient « Info Médicament » en janvier 2027 (nouveaux formats
  * sur data.gouv.fr) ; ce script devra être adapté à ce moment-là.
  */
@@ -32,11 +37,12 @@ const BASE_URLS = [
 ];
 
 function parseArgs(argv) {
-  const args = { out: 'build/catalog-fr.db', input: null, download: false };
+  const args = { out: 'build/catalog-fr.db', input: null, download: false, codesUrl: null };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--out') args.out = argv[++i];
     else if (argv[i] === '--input') args.input = argv[++i];
     else if (argv[i] === '--download') args.download = true;
+    else if (argv[i] === '--codes-url') args.codesUrl = argv[++i];
   }
   if (!args.input && !args.download) throw new Error('Préciser --input <dossier> ou --download');
   return args;
@@ -82,6 +88,36 @@ async function download(name) {
     }
   }
   throw new Error(`Téléchargement impossible de ${name}\n${errors.join('\n')}`);
+}
+
+/** Laboratoire désigné par le 5e chiffre d'un code d'homéopathie (Club Inter Pharmaceutique). */
+const HOMEOPATHY_LABS = { 1: 'WELEDA', 2: 'LEHNING', 3: 'BOIRON', 4: 'ROCAL', 5: null };
+const DILUTION = /^(?:\d{1,4} (?:CH|DH|K|MK)|LM\d{1,2})$/;
+export const SHARED_CODE_STATUS = 'Code partagé par les utilisateurs';
+
+/**
+ * Ajoute les codes d'homéopathie confirmés par les téléphones (réponse de /v1/codes/confirmed).
+ * Retenus seulement si : code d'homéopathie valide, absent de la BDPM (elle prime), fiche CIS
+ * existante, du laboratoire que désigne le code (sauf 34005… : homéopathie générale).
+ * Renvoie le nombre de codes ajoutés.
+ */
+export function addSharedCodes(db, body) {
+  const codes = Array.isArray(body?.codes) ? body.codes : [];
+  const spec = db.prepare('SELECT titulaire FROM specialites WHERE cis = ?');
+  const known = db.prepare('SELECT 1 AS x FROM presentations WHERE cip13 = ?');
+  const ins = db.prepare('INSERT INTO presentations (cip13, cip7, cis, libelle, commercialisation, taux_remboursement) VALUES (?, NULL, ?, ?, ?, NULL)');
+  let n = 0;
+  for (const c of codes) {
+    const m = /^3400([1-5])\d{8}$/.exec(String(c?.code ?? ''));
+    if (!m || !/^\d{8}$/.test(String(c?.cis ?? '')) || known.get(c.code)) continue;
+    const s = spec.get(c.cis);
+    const lab = HOMEOPATHY_LABS[m[1]];
+    if (!s || (lab && s.titulaire !== lab)) continue;
+    const dilution = typeof c.dilution === 'string' && DILUTION.test(c.dilution) ? c.dilution : null;
+    ins.run(c.code, c.cis, dilution ? `${dilution} (code partagé par les utilisateurs de PharmAI)` : 'code partagé par les utilisateurs de PharmAI', SHARED_CODE_STATUS);
+    n++;
+  }
+  return n;
 }
 
 export function buildDatabase(outPath, sources) {
@@ -171,6 +207,8 @@ export function buildDatabase(outPath, sources) {
     insGen.run(c[0], c[1] || null, c[2], Number(c[3]) || 0);
     nGen++;
   }
+  const nShared = sources['codes-partages.json'] ? addSharedCodes(db, JSON.parse(sources['codes-partages.json'].toString('utf8'))) : 0;
+  nPres += nShared;
   const meta = db.prepare('INSERT INTO meta (key, value) VALUES (?, ?)');
   meta.run('source', 'Base de données publique des médicaments (base-donnees-publique.medicaments.gouv.fr)');
   meta.run('generated_at', new Date().toISOString());
@@ -178,6 +216,7 @@ export function buildDatabase(outPath, sources) {
   meta.run('presentations', String(nPres));
   meta.run('compositions', String(nCompo));
   meta.run('generiques', String(nGen));
+  meta.run('codes_partages', String(nShared));
   db.exec('COMMIT');
   db.exec(`
     CREATE INDEX presentations_cis ON presentations(cis);
@@ -192,6 +231,20 @@ export function buildDatabase(outPath, sources) {
   return { specialites: nSpec, presentations: nPres, compositions: nCompo, generiques: nGen };
 }
 
+/** Codes confirmés par le serveur central ; null s'il ne répond pas (le catalogue part sans eux). */
+async function fetchSharedCodes(url) {
+  try {
+    const res = await fetch(url, { headers: { 'user-agent': 'PharmAI-Data (+https://github.com/TonioBDS/PharmAI-Data)' }, signal: AbortSignal.timeout(20_000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const body = await res.json();
+    if (!Array.isArray(body?.codes)) throw new Error('réponse inattendue');
+    return Buffer.from(JSON.stringify({ codes: body.codes }));
+  } catch (err) {
+    console.warn(`Codes partagés indisponibles (${err.message}) : catalogue sans eux`);
+    return null;
+  }
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const sources = {};
@@ -200,6 +253,13 @@ async function main() {
     if (args.download && process.env.BDPM_SAVE_DIR) {
       mkdirSync(process.env.BDPM_SAVE_DIR, { recursive: true });
       writeFileSync(join(process.env.BDPM_SAVE_DIR, name), sources[name]);
+    }
+  }
+  if (args.codesUrl) {
+    const codes = await fetchSharedCodes(args.codesUrl);
+    if (codes) {
+      sources['codes-partages.json'] = codes;
+      if (process.env.BDPM_SAVE_DIR) writeFileSync(join(process.env.BDPM_SAVE_DIR, 'codes-partages.json'), codes);
     }
   }
   const counts = buildDatabase(args.out, sources);

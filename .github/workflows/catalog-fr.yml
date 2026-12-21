@@ -58,13 +58,14 @@ jobs:
       - name: Téléchargement et construction
         env:
           BDPM_SAVE_DIR: ${{ runner.temp }}/bdpm
-        run: node --no-warnings catalog/fr/build.mjs --download --out build/catalog-fr.db
+        # Codes d'homéopathie confirmés par les téléphones (serveur central PharmAI) ; sans réponse, catalogue sans eux
+        run: node --no-warnings catalog/fr/build.mjs --download --codes-url https://cloud.pharmai.letusgeek.com/v1/codes/confirmed --out build/catalog-fr.db
 
       - name: Les fichiers officiels ont-ils changé ?
         id: diff
         run: |
-          # Empreinte des fichiers officiels ET des scripts : une évolution des scripts republie le catalogue
-          SHA=$( { (cd "$RUNNER_TEMP/bdpm" && sha256sum CIS_*.txt); sha256sum catalog/fr/build.mjs catalog/schema.json; } | sha256sum | cut -c1-64)
+          # Empreinte des fichiers officiels, des codes partagés ET des scripts : une évolution de l'un d'eux republie le catalogue
+          SHA=$( { (cd "$RUNNER_TEMP/bdpm" && sha256sum CIS_*.txt $(ls codes-partages.json 2>/dev/null)); sha256sum catalog/fr/build.mjs catalog/schema.json; } | sha256sum | cut -c1-64)
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
           PREV=$(node -e "import('./scripts/sign.mjs').then(m=>{try{const s=JSON.parse(require('fs').readFileSync('build/previous/manifest.json'));console.log(m.readPayload(s).files?.['$ENTRY']?.sourcesSha??'')}catch{console.log('')}})")
           if [ "$SHA" = "$PREV" ] && [ "${{ inputs.force }}" != "true" ]; then
