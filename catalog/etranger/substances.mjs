@@ -163,7 +163,7 @@ export function frenchIndex(rows) {
 const moleculeWords = (key) => key.replace(/^acide:/, '').split('+').length;
 
 /**
- * Nom français d'une substance étrangère, ou null. `exact` : même molécule, sans sel ni ester d'un
+ * Nom français d'une substance étrangère, ou null. `exact` : même molécule, sans sel, ester ni eau d'un
  * côté comme de l'autre ; le dosage de la boîte se compare alors à celui des médicaments français
  * (paracétamol 500 mg), ce qui n'est pas vrai pour « céfuroxime axétil 601 mg ».
  */
@@ -173,5 +173,7 @@ export function toFrench(name, index, equivalences) {
   const french = key in equivalences ? equivalences[key] : index.get(key);
   if (!french) return null;
   const target = substanceKey(french);
-  return { name: french, exact: !salt && !target.salt && moleculeWords(key) === moleculeWords(target.key) };
+  // Un hydrate pèse plus lourd que la substance seule (sulfate de magnésium heptahydraté)
+  const hydrated = [name, french].some((n) => /(?<!an)hydr(?:at|as|ic)|idrat/i.test(n.normalize('NFD').replace(/[\u0300-\u036f]/g, '')));
+  return { name: french, exact: !hydrated && !salt && !target.salt && moleculeWords(key) === moleculeWords(target.key) };
 }

@@ -42,6 +42,8 @@ describe('rapprochement des substances', () => {
     expect(fr('LOPERAMIDE CLORIDRATO')).toEqual({ name: 'CHLORHYDRATE DE LOPÉRAMIDE', exact: false });
     expect(fr('IBUPROFENE SALE DI LISINA')).toEqual({ name: 'IBUPROFÈNE', exact: false });
     expect(fr('CEFUROXIME AXETIL')).toEqual({ name: 'CÉFUROXIME', exact: false });
+    expect(fr('IBUPROFEN DIHYDRATE')?.exact ?? false).toBe(false);
+    expect(fr('Paracetamolum anhydricum')?.exact).toBe(true);
   });
 
   it('ne confond pas deux sels minéraux, ni deux esters', () => {
