@@ -7,6 +7,7 @@ contrôlées et signées automatiquement, puis téléchargées par les télépho
 | Donnée | Contenu | Mise à jour |
 | --- | --- | --- |
 | `catalog-fr.db.gz` | Catalogue des médicaments vendus en France (boîtes, codes, substances, génériques), plus les codes de tubes d'homéopathie partagés par les utilisateurs de l'app | chaque lundi, automatique si les contrôles passent |
+| `foreign-it.db.gz`, `foreign-us.db.gz`, `foreign-pl.db.gz` | Boîtes de médicaments d'Italie, des États-Unis et de Pologne : code, nom d'origine, contenu et substances rapprochées de leur nom français. Téléchargées seulement par les utilisateurs qui ajoutent ce pays | le 6 de chaque mois, automatique si les contrôles passent |
 | `travel.json.gz` | Informations santé par destination (244 pays et territoires) : alertes, vaccins, paludisme, fièvre jaune, maladies, moustiques et tiques en Europe, climat mois par mois, liste de bagages santé, rubrique Santé de France Diplomatie | chaque mois, publiée après relecture d'une pull request |
 
 Les fichiers publiés sont dans la publication
@@ -20,7 +21,8 @@ L'app vérifie la signature et l'empreinte avant d'utiliser un fichier.
 catalog/
   schema.json        structure attendue par l'app (commune à tous les pays)
   fr/                France : build.mjs (construction), known.json (contrôles), fixtures/
-  <pays>/            un dossier par pays ajouté, même forme
+  etranger/          Italie, États-Unis, Pologne : build.mjs, substances.mjs (rapprochement avec les noms
+                     français), equivalences.json (complété à la main), schema.json, known.json
 travel/
   build.mjs          relevé des sources → data/ (un fichier par destination)
   publish.mjs        assemblage de data/ en travel.json.gz ; check.mjs : contrôles
@@ -44,12 +46,28 @@ Catalogue :
 - recherches par nom qui donnent des résultats ;
 - taille du fichier compressé plausible.
 
+Bases étrangères (`catalog/etranger/known.json`, `scripts/check-foreign.mjs`) :
+
+- base intègre, structure conforme à `catalog/etranger/schema.json`, volumes plausibles et proches
+  de la version précédente (± 10 à 15 %) ;
+- part des boîtes dont une substance est rapprochée du français au-dessus d'un minimum par pays ;
+- vraies boîtes retrouvées par code, avec leur nom, leur substance en français et leur contenu.
+
 Données de voyage (`travel/known.json`) :
 
 - nombre de destinations, de rubriques Santé, de climats, de pays à paludisme et de listes de
   bagages au-dessus d'un minimum et proche de la version précédente ;
 - destinations attendues présentes, quelques faits stables vérifiés (paludisme au Kenya, fièvre
   jaune exigée en Guyane…), structure et mentions de sources complètes.
+
+## Substances étrangères : le rapprochement avec le français
+
+`substances.mjs` ramène « PARACETAMOLO », « Paracetamolum » et « PARACÉTAMOL » à la même racine et
+met le sel de côté. Un nom sans correspondance sûre reste tel quel : l'app l'affiche alors en langue
+d'origine et ne le compte pas dans les limites de prise. `equivalences.json` complète les noms qui ne
+se ressemblent pas (acetaminophen, aspirin…) ; la construction échoue si le nom français indiqué
+n'existe pas dans la BDPM. `exact` (table `substances`) vaut 1 seulement sans sel ni ester d'un côté
+comme de l'autre : l'app ne compte des mg que dans ce cas.
 
 ## Données de voyage : du relevé à la publication
 
@@ -68,7 +86,7 @@ Données de voyage (`travel/known.json`) :
 - **Échec d'une tâche** : un ticket « Alerte : … » est ouvert (le propriétaire est mentionné,
   GitHub lui écrit), commenté aux échecs suivants, refermé à la première réussite.
 - **Veille du dimanche** : alerte si le catalogue n'a pas été contrôlé avec succès depuis 15 jours,
-  ou le relevé de voyage depuis 40 jours, ou le calendrier vaccinal depuis 20 jours (tâche
+  une base étrangère ou le relevé de voyage depuis 40 jours, ou le calendrier vaccinal depuis 20 jours (tâche
   suspendue, par exemple).
 - **Calendrier vaccinal** (chaque lundi) : alerte si la page officielle annonce une édition ou un
   document plus récent que `vaccins/calendrier.json`. Les règles restent dans l'app

@@ -1,0 +1,124 @@
+name: Bases étrangères
+
+# Le 6 de chaque mois : télécharge les bases officielles d'Italie, des États-Unis et de Pologne,
+# construit une base par pays (codes des boîtes, substances rapprochées du français), la contrôle et
+# ne la publie (signée) que si tous les contrôles passent. Un pays en échec n'empêche pas les autres.
+# À la main : Actions › Bases étrangères › Run workflow.
+
+on:
+  schedule:
+    - cron: '37 4 6 * *'
+  workflow_dispatch:
+    inputs:
+      accept_variation:
+        description: "Accepter une forte variation du nombre de boîtes (après vérification)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+env:
+  RELEASE: donnees
+
+jobs:
+  foreign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      # L'un après l'autre : chaque pays complète le manifeste publié par le précédent
+      max-parallel: 1
+      matrix:
+        country: [it, us, pl]
+    env:
+      ENTRY: foreign-${{ matrix.country }}
+      DB: build/foreign-${{ matrix.country }}.db
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # L'état enregistré par le pays précédent doit être repris
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm ci
+
+      - name: Contrôle des scripts
+        run: npm test
+
+      - name: Manifeste et catalogue français publiés
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p build/previous
+          gh release download "$RELEASE" -p manifest.json -D build/previous
+          gh release download "$RELEASE" -p catalog-fr.db.gz -D build
+          gunzip -f build/catalog-fr.db.gz
+
+      - name: Téléchargement et construction
+        run: node --no-warnings catalog/etranger/build.mjs --country ${{ matrix.country }} --fr build/catalog-fr.db --download --out "$DB"
+
+      - name: Le contenu a-t-il changé ?
+        id: diff
+        run: |
+          SHA=$(node --no-warnings -e "const {DatabaseSync}=require('node:sqlite');console.log(new DatabaseSync(process.env.DB,{readOnly:true}).prepare(\"SELECT value FROM meta WHERE key='content_sha'\").get().value)")
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          PREV=$(node -e "import('./scripts/sign.mjs').then(m=>console.log(m.readPayload(JSON.parse(require('fs').readFileSync('build/previous/manifest.json'))).files?.[process.env.ENTRY]?.sourcesSha??''))")
+          if [ "$SHA" = "$PREV" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; echo "Contenu inchangé : rien à publier."; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Compression et contrôles de cohérence
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          gzip -9 -n -k -f "$DB"
+          node --no-warnings scripts/check-foreign.mjs --country ${{ matrix.country }} --db "$DB" --gz "$DB.gz" \
+            --previous build/previous/manifest.json --counts-out build/counts.json ${{ inputs.accept_variation && '--accept-variation' || '' }}
+
+      - name: Manifeste signé
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          PHARMAI_DATA_SIGNING_KEY: ${{ secrets.PHARMAI_DATA_SIGNING_KEY }}
+        run: |
+          node --no-warnings scripts/manifest.mjs --previous build/previous/manifest.json --entry "$ENTRY" --file "$DB.gz" \
+            --counts "$(cat build/counts.json)" --schema-version "$(node -p "require('./catalog/etranger/schema.json').version")" \
+            --sources-sha "${{ steps.diff.outputs.sha }}" --out build/manifest.json
+          node scripts/verify-manifest.mjs build/manifest.json
+
+      - name: Publication
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Le fichier d'abord, le manifeste ensuite : un téléphone ne voit la nouvelle version qu'une fois le fichier en place
+          gh release upload "$RELEASE" "$DB.gz" --clobber
+          gh release upload "$RELEASE" build/manifest.json --clobber
+
+      - name: État (dernier contrôle réussi)
+        run: |
+          node scripts/status.mjs --entry "$ENTRY" --ok ${{ steps.diff.outputs.changed == 'true' && '--published' || '' }}
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status.json
+          git commit -m "État : $ENTRY contrôlé le $(date -u +%Y-%m-%d)" || exit 0
+          git push
+
+      - name: Alerte refermée
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/alert.sh close "$ENTRY"
+
+      - name: Alerte
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          bash scripts/alert.sh open "$ENTRY" "La base étrangère n'a pas été publiée : les téléphones gardent la version précédente."

@@ -1,0 +1,34 @@
+{
+  "$comment": "Boîtes réelles que chaque base étrangère publiée doit retrouver par code, avec sa substance en français. Une boîte retirée du marché peut être remplacée par une autre. Les trois premières boîtes italiennes viennent de photos de vraies boîtes.",
+  "it": {
+    "boxes": [
+      { "code": "006979088", "name": "BUSCOPAN", "fr": "BUTYLBROMURE DE SCOPOLAMINE", "unit": "tablet", "count": 40 },
+      { "code": "023673092", "name": "IMODIUM", "fr": "LOPÉRAMIDE", "unit": "tablet", "count": 12 },
+      { "code": "028852010", "name": "DIOSMECTAL", "fr": "DIOSMECTITE", "unit": "sachet", "count": 30 },
+      { "code": "012745028", "name": "TACHIPIRINA", "fr": "PARACÉTAMOL", "unit": "tablet", "count": 10 }
+    ],
+    "minimum": { "substances": 2000, "produits": 12000, "boites": 100000 },
+    "matched": 0.8,
+    "compressedSize": { "min": 1000000, "max": 8000000 }
+  },
+  "us": {
+    "boxes": [
+      { "code": "0350580108253", "name": "TYLENOL", "fr": "PARACÉTAMOL", "unit": "tablet", "count": 225 },
+      { "code": "0302800064016", "name": "Bayer", "fr": "ACIDE ACÉTYLSALICYLIQUE", "unit": "tablet", "count": 100 },
+      { "code": "0311523000720", "name": "Claritin", "fr": "LORATADINE", "unit": "tablet", "count": 20 }
+    ],
+    "minimum": { "substances": 4000, "produits": 40000, "boites": 150000 },
+    "matched": 0.7,
+    "compressedSize": { "min": 1500000, "max": 10000000 }
+  },
+  "pl": {
+    "boxes": [
+      { "code": "5909990296026", "name": "Apap", "fr": "PARACÉTAMOL", "unit": "tablet", "count": 6 },
+      { "code": "5903031286847", "name": "Ibuprom", "fr": "IBUPROFÈNE", "unit": "tablet", "count": 60 }
+    ],
+    "minimum": { "substances": 2000, "produits": 10000, "boites": 45000 },
+    "matched": 0.75,
+    "compressedSize": { "min": 400000, "max": 5000000 }
+  },
+  "maxVariation": { "substances": 0.15, "produits": 0.15, "boites": 0.1 }
+}

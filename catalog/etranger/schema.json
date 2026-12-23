@@ -1,0 +1,10 @@
+{
+  "$comment": "Structure des bases étrangères (reconnaître un médicament acheté ailleurs qu'en France), lue par l'app PharmAI. Différente de catalog/schema.json, qui décrit un catalogue complet. Toute évolution : ajouter des colonnes (jamais en retirer ni renommer) et incrémenter version.",
+  "version": 1,
+  "tables": {
+    "meta": ["key", "value"],
+    "substances": ["id", "nom", "fr", "exact"],
+    "produits": ["id", "nom", "forme", "substances", "homeopathie"],
+    "boites": ["code", "produit", "unite", "nombre", "libelle"]
+  }
+}
