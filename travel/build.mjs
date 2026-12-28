@@ -156,6 +156,17 @@ export function diplomatieIso(name) {
   return null;
 }
 
+/** Données d'un vecteur dans le relevé précédent : { pays ou région: répartition }. */
+export function previousVectors(id, dir = join(DATA_DIR, 'destinations')) {
+  const out = {};
+  if (!existsSync(dir)) return out;
+  for (const f of readdirSync(dir)) {
+    const d = read(join(dir, f));
+    if (d.vectors?.[id]) out[d.region ?? d.iso2] = d.vectors[id];
+  }
+  return out;
+}
+
 export async function build({ cache, download, log = console.log }) {
   const src = new Source(cache, download);
   const warnings = [];
@@ -214,12 +225,20 @@ export async function build({ cache, download, log = console.log }) {
     diplo[iso] = { name: c.name, url: adviceUrl(c.slug), healthUrl: url, ...page };
   }
 
-  // ECDC : vecteurs par région européenne
+  // ECDC : vecteurs par région européenne. Cartes mises à jour rarement : si le site ne répond pas,
+  // les données du relevé précédent sont gardées (une réponse illisible, elle, fait échouer le relevé)
   const vectors = {};
   for (const v of VECTORS) {
     const urls = vectorUrls(v);
-    const legend = parseLegend(await json(src, `ecdc/${v.id}-legend.json`, urls.legend));
-    vectors[v.id] = parseVectorTable(await json(src, `ecdc/${v.id}.json`, urls.query), legend);
+    const legend = await json(src, `ecdc/${v.id}-legend.json`, urls.legend, { optional: download });
+    const table = legend && (await json(src, `ecdc/${v.id}.json`, urls.query, { optional: download }));
+    if (table) {
+      vectors[v.id] = parseVectorTable(table, parseLegend(legend));
+      continue;
+    }
+    vectors[v.id] = previousVectors(v.id);
+    if (!Object.keys(vectors[v.id]).length) throw new Error(`ECDC injoignable et aucune donnée précédente : ${v.id}`);
+    warn(`Site de l'ECDC injoignable, données du relevé précédent gardées : ${v.fr}`);
   }
 
   // Villes (Natural Earth) et climat (NASA POWER, mis en cache : les normales ne changent pas)
