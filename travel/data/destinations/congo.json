@@ -299,7 +299,7 @@
     "updated": null,
     "text": [
      {
-      "text": "Areas of active cholera transmission are localized to the departments of Brazzaville (last case reported 9-12 months ago), Congo-Oubangui (last case reported 3-6 months ago), Gamboma (last case reported 3-6 months ago), Impfondo (last case reported 3-6 months ago), Likouala (last case reported in the past 3 months), Nkeni-Alima (last case reported 3-6 months ago), and Plateaux (last case reported in the past 3 months) in the Congo. Cholera is rare in travelers. Certain factors may increase the risk of getting cholera or having severe disease (more information). Avoiding unsafe food and water and washing your hands can also help prevent cholera."
+      "text": "Areas of active cholera transmission are localized to the departments of Brazzaville (last case reported 3-6 months ago), Congo-Oubangui (last case reported 3-6 months ago), Likouala (last case reported 3-6 months ago), Nkeni-Alima (last case reported 3-6 months ago), Plateaux (last case reported 3-6 months ago), and Sangha (last case reported 3-6 months ago) in the Congo. Cholera is rare in travelers. Certain factors may increase the risk of getting cholera or having severe disease (more information). Avoiding unsafe food and water and washing your hands can also help prevent cholera."
      },
      {
       "text": "Vaccination may be considered for children and adults who are traveling to areas of active cholera transmission."
@@ -514,12 +514,12 @@
       "url": "https://www.cdc.gov/typhoid-fever/hcp/clinical-guidance/index.html"
      },
      {
-      "title": "Typhoid - CDC Yellow Book",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
+      "title": "Typhoid Vaccine Advice for Clinicians",
+      "url": "https://www.cdc.gov/typhoid-fever/hcp/vaccine-advice/index.html"
      },
      {
-      "title": "Typhoid fever vaccines licensed in the U.S.",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html#heading-gnoxw7klzd"
+      "title": "Typhoid - CDC Yellow Book",
+      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
      }
     ]
    },
@@ -710,26 +710,6 @@
     ]
    },
    {
-    "id": "dengue",
-    "fr": "Dengue",
-    "en": "Dengue",
-    "group": "insects",
-    "vector": "mosquito",
-    "url": "https://www.cdc.gov/dengue/index.html",
-    "spread": [
-     "Mosquito bite"
-    ],
-    "advice": [
-     "Avoid bug bites"
-    ],
-    "references": [
-     {
-      "title": "Dengue - CDC Yellow Book",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/dengue.html"
-     }
-    ]
-   },
-   {
     "id": "ebola",
     "fr": "Maladie à virus Ebola",
     "en": "Ebola",
@@ -855,7 +835,7 @@
  "diplomatie": {
   "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/congo",
   "healthUrl": "https://www.diplomatie.gouv.fr/fr/information-par-pays/congo/conseils-aux-voyageurs-sante",
-  "updated": "2026-10-30",
+  "updated": "2026-11-26",
   "topics": [
    "Chikungunya",
    "Dengue",

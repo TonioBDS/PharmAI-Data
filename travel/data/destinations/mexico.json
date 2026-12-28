@@ -394,8 +394,8 @@
     "level": 1,
     "title": "Rocky Mountain Spotted Fever in Mexico",
     "url": "https://wwwnc.cdc.gov/travel/notices/level1/rmsf-mexico",
-    "date": "2025-12-23",
-    "summary": "Illness and death due to Rocky Mountain spotted fever (RMSF) have been reported in the northern region of Mexico along the U.S. border, particularly in Baja California, Sonora, Chihuahua, Coahuila, and Nuevo León."
+    "date": "2026-12-10",
+    "summary": "High rates of illness and death due to Rocky Mountain spotted fever (RMSF) have been reported in the northern region of Mexico along the U.S. border, particularly in Chihuahua, Baja California, Sonora, Coahuila, and Nuevo León states."
    },
    {
     "level": 1,
@@ -697,12 +697,12 @@
       "url": "https://www.cdc.gov/typhoid-fever/hcp/clinical-guidance/index.html"
      },
      {
-      "title": "Typhoid - CDC Yellow Book",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
+      "title": "Typhoid Vaccine Advice for Clinicians",
+      "url": "https://www.cdc.gov/typhoid-fever/hcp/vaccine-advice/index.html"
      },
      {
-      "title": "Typhoid fever vaccines licensed in the U.S.",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html#heading-gnoxw7klzd"
+      "title": "Typhoid - CDC Yellow Book",
+      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
      }
     ]
    },
@@ -1108,7 +1108,7 @@
  "diplomatie": {
   "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/mexique",
   "healthUrl": "https://www.diplomatie.gouv.fr/fr/information-par-pays/mexique/conseils-aux-voyageurs-sante",
-  "updated": "2026-09-15",
+  "updated": "2026-12-04",
   "topics": [
    "Chikungunya",
    "Dengue",

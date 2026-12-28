@@ -101,7 +101,7 @@
  ],
  "flags": {
   "malaria": false,
-  "mosquitoes": true,
+  "mosquitoes": false,
   "ticks": false,
   "sandflies": false,
   "foodWater": false,
@@ -375,26 +375,6 @@
      {
       "title": "Leptospirosis",
       "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/leptospirosis.html"
-     }
-    ]
-   },
-   {
-    "id": "dengue",
-    "fr": "Dengue",
-    "en": "Dengue",
-    "group": "insects",
-    "vector": "mosquito",
-    "url": "https://www.cdc.gov/dengue/index.html",
-    "spread": [
-     "Mosquito bite"
-    ],
-    "advice": [
-     "Avoid bug bites"
-    ],
-    "references": [
-     {
-      "title": "Dengue - CDC Yellow Book",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/dengue.html"
      }
     ]
    },

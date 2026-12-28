@@ -383,12 +383,12 @@
       "url": "https://www.cdc.gov/typhoid-fever/hcp/clinical-guidance/index.html"
      },
      {
-      "title": "Typhoid - CDC Yellow Book",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
+      "title": "Typhoid Vaccine Advice for Clinicians",
+      "url": "https://www.cdc.gov/typhoid-fever/hcp/vaccine-advice/index.html"
      },
      {
-      "title": "Typhoid fever vaccines licensed in the U.S.",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html#heading-gnoxw7klzd"
+      "title": "Typhoid - CDC Yellow Book",
+      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
      }
     ]
    },
@@ -908,25 +908,25 @@
     "text": "Maladie à virus Ebola"
    },
    {
-    "p": "La maladie à virus Ebola (MVE) est une maladie qui peut être mortelle. Le virus se transmet à l’humain à partir des animaux sauvages et se propage ensuite dans les populations par transmission interhumaine."
+    "p": "La maladie à virus Ebola (MVE) est une maladie grave et mortelle due à un virus transmis à l’être humain par des animaux sauvages et pouvant se transmettre ensuite d’une personne à une autre."
    },
    {
-    "p": "La durée d’incubation varie de 2 à 21 jours. Tant que la maladie est asymptomatique, elle n’est pas contagieuse. Les premiers symptômes peuvent apparaître brutalement et peuvent associer une fatigue, de la fièvre, des douleurs musculaires, des céphalées et un mal de gorge. Ils sont suivis de vomissements, de diarrhées, d’une éruption cutanée, et dans certains cas, d’hémorragies internes et externes (saignement des gencives, sang dans les selles etc). En cas de symptômes, il convient de consulter immédiatement un médecin pour bénéficier d’un traitement spécialisé. Il est fortement recommandé de suivre les consignes de prévention ci-dessous :"
+    "p": "La durée d’incubation varie de 2 à 21 jours. Une personne malade n’est pas contagieuse tant qu’elle ne présente pas des symptômes. Ceux-ci peuvent apparaître brutalement et associer une fatigue, de fièvre, douleurs musculaires, céphalées et mal de gorge. Ils sont suivis de vomissements, de diarrhées, d’une éruption cutanée, et dans certains cas, d’hémorragies internes et externes (saignement des gencives, sang dans les selles etc). En cas de symptômes, une prise en charge médicale rapide est indispensable. Il est fortement recommandé de suivre les consignes de prévention ci-dessous :"
    },
    {
     "li": "Ne pas consommer ni manipuler de viande de brousse ;"
    },
    {
-    "li": "Se laver les mains fréquemment au savon ou avec les solutions de lavage hydro-alcooliques ;"
+    "li": "Se laver les mains fréquemment au savon ou avec une solution hydroalcoolique ;"
    },
    {
-    "li": "Éviter tous contacts avec les secrétions des malades ayant une forte fièvre, des troubles digestifs, ou des hémorragies extériorisées par la bouche, le nez, ou les selles ;"
+    "li": "Éviter tout contact avec une personne malade notamment en présence de fièvre, de troubles digestifs, ou d’hémorragie extériorisée par la bouche, le nez, ou les selles ;"
    },
    {
-    "li": "Éviter les rites funéraires au cours desquels les parents et amis du défunt sont en contact direct avec la dépouille."
+    "li": "Éviter tout contact avec les dépouilles notamment lors des rites funéraires."
    },
    {
-    "p": "Pour plus d’informations, consulter la rubrique risques sanitaires."
+    "p": "Pour plus d’informations, consulter la rubrique risques sanitaires dans les Informations pratiques."
    },
    {
     "p": "Les autorités sanitaires locales et l’OMS ont annoncé en 2016 la fin de la transmission du virus Ebola au Libéria. Toutefois, une résurgence de l’épidémie reste possible. Dans ce contexte, il est fortement recommandé de suivre, y compris à Monrovia, les consignes de prévention et d’hygiène ci-dessus."
