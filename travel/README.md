@@ -46,3 +46,5 @@ antibiotiques, mal d'altitude).
 node travel/build.mjs --download --cache build/travel-cache   # relevé complet (~45 min)
 node travel/publish.mjs --out build/travel.json.gz && node travel/check.mjs --gz build/travel.json.gz
 ```
+
+Si le site de l'ECDC ne répond pas, le relevé garde ses données précédentes et le signale dans la pull request ; une panne des autres sources (CDC, France Diplomatie) arrête toujours le relevé.

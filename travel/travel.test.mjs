@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
-import { diplomatieIso, SOURCES } from './build.mjs';
+import { diplomatieIso, previousVectors, SOURCES } from './build.mjs';
 import { isoDate, parseDestinationList, parseDestinationPage, parsePackingList } from './cdc/parse.mjs';
 import { parsePower, pickPlaces } from './climate/climate.mjs';
 import { derive, malariaStatus, rabiesInDogs, yellowFeverStatus } from './derive.mjs';
@@ -178,6 +178,17 @@ describe('climat', () => {
       { name: 'Proche', lat: 41.5, lon: 1.5, population: 8e5, capital: false },
     ];
     expect(pickPlaces(places).map((p) => p.name)).toEqual(['Capitale', 'Loin']);
+  });
+});
+
+describe('ECDC injoignable', () => {
+  it('reprend les répartitions du relevé précédent, par pays et par région éloignée', () => {
+    const v = previousVectors('aedes-albopictus');
+    expect(v.FR).toEqual(read('data/destinations/france.json').vectors['aedes-albopictus']);
+    expect(v.RE).toEqual(read('data/destinations/reunion.json').vectors['aedes-albopictus']);
+    expect(v.FR.present.length).toBeGreaterThan(0);
+    expect(previousVectors('inconnu')).toEqual({});
+    expect(previousVectors('aedes-albopictus', '/dossier/absent')).toEqual({});
   });
 });
 
