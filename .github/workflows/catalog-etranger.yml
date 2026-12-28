@@ -14,6 +14,15 @@ on:
         description: "Accepter une forte variation du nombre de boîtes (après vérification)"
         type: boolean
         default: false
+      country:
+        description: "Pays à traiter"
+        type: choice
+        options: [tous, it, us, pl]
+        default: tous
+      source_branch:
+        description: "Site officiel en panne : branche qui contient une copie de ses fichiers (*.gz à la racine), pour un seul pays"
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -35,7 +44,7 @@ jobs:
       # L'un après l'autre : chaque pays complète le manifeste publié par le précédent
       max-parallel: 1
       matrix:
-        country: [it, us, pl]
+        country: ${{ fromJSON((inputs.country && inputs.country != 'tous') && format('["{0}"]', inputs.country) || '["it","us","pl"]') }}
     env:
       ENTRY: foreign-${{ matrix.country }}
       DB: build/foreign-${{ matrix.country }}.db
@@ -64,7 +73,20 @@ jobs:
           gunzip -f build/catalog-fr.db.gz
 
       - name: Téléchargement et construction
-        run: node --no-warnings catalog/etranger/build.mjs --country ${{ matrix.country }} --fr build/catalog-fr.db --download --out "$DB"
+        env:
+          COUNTRY: ${{ matrix.country }}
+          CHOSEN: ${{ inputs.country }}
+          SOURCE_BRANCH: ${{ inputs.source_branch }}
+        run: |
+          if [ -z "$SOURCE_BRANCH" ]; then
+            node --no-warnings catalog/etranger/build.mjs --country "$COUNTRY" --fr build/catalog-fr.db --download --out "$DB"
+          else
+            [ "$CHOSEN" = "$COUNTRY" ] || { echo "Une copie ne vaut que pour un pays : choisir ce pays"; exit 1; }
+            git fetch --depth=1 origin "refs/heads/$SOURCE_BRANCH"
+            mkdir -p build/source && git archive FETCH_HEAD | tar -x -C build/source
+            gunzip -f build/source/*.gz
+            node --no-warnings catalog/etranger/build.mjs --country "$COUNTRY" --fr build/catalog-fr.db --input build/source --out "$DB"
+          fi
 
       - name: Le contenu a-t-il changé ?
         id: diff

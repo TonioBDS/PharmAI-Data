@@ -103,6 +103,9 @@ comme de l'autre : l'app ne compte des mg que dans ce cas.
 
 - **Variation légitime refusée** (changement de format de la source, retrait massif) : vérifier
   le journal, puis Actions › Catalogue France › Run workflow avec « Accepter une forte variation ».
+- **Site officiel étranger en panne** : mettre une copie de ses fichiers (`overall.xml.gz`…) à la racine d'une
+  branche à part, puis Actions › Bases étrangères › Run workflow avec le pays et le nom de cette branche. La
+  mise à jour mensuelle suivante reprend le site officiel.
 - **Boîte connue retirée du marché** : la remplacer dans `catalog/fr/known.json`.
 - **Clé de signature** (secret `PHARMAI_DATA_SIGNING_KEY`) : jamais copiée ailleurs. Pour en
   changer : ajouter la nouvelle clé publique à `scripts/keys.json` et à l'app, publier l'app,
