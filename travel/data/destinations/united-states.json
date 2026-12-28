@@ -400,7 +400,7 @@
  "diplomatie": {
   "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/etats-unis",
   "healthUrl": "https://www.diplomatie.gouv.fr/fr/information-par-pays/etats-unis/conseils-aux-voyageurs-sante",
-  "updated": "2026-10-23",
+  "updated": "2026-11-18",
   "topics": [
    "Dengue",
    "Fièvre du Nil occidental",
@@ -557,10 +557,10 @@
     "text": "Grippe aviaire ou zoonotique"
    },
    {
-    "p": "Le terme regroupe l’ensemble des infections de type grippal causées par différents virus influenza d’origine animale (oiseaux sauvages, volailles, porcs). La survenue de cas chez l’être humain est exceptionnelle. La transmission résulte soit d’un contact direct notamment avec les sécrétions respiratoires et les matières fécales des animaux malades, soit de façon indirecte par l’exposition à des matières contaminées. Les symptômes sont similaires à ceux de la grippe saisonnière (fièvre, toux, courbatures…) mais peuvent se compliquer de difficultés respiratoires, de troubles digestifs, d’atteintes neurologiques, voire de décès."
+    "p": "Le terme regroupe l’ensemble des infections de type grippal causées par différents virus influenza d’origine animale (oiseaux sauvages, volailles, porcs). La survenue de cas chez l’être humain est exceptionnelle. La transmission résulte soit d’un contact direct notamment avec les sécrétions respiratoires et les matières fécales des animaux malades, soit de façon indirecte par l’exposition à des matières contaminées. Les symptômes sont similaires à ceux de la grippe saisonnière (fièvre, toux, courbatures, yeux rouges…) mais peuvent se compliquer de difficultés respiratoires, de troubles digestifs, d’atteintes neurologiques, voire de décès."
    },
    {
-    "p": "Pour plus d’informations, consulter la rubrique risques sanitaires."
+    "p": "Pour plus d’informations, consulter la rubrique risques sanitaires dans les Informations pratiques."
    },
    {
     "h": 5,

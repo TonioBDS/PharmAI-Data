@@ -115,10 +115,17 @@
   "packingUrl": "https://wwwnc.cdc.gov/travel/destinations/panama/traveler/packing-list",
   "notices": [
    {
+    "level": 2,
+    "title": "Malaria in Panama",
+    "url": "https://wwwnc.cdc.gov/travel/notices/level2/malaria-panama",
+    "date": "2026-11-17",
+    "summary": "Increased cases of malaria have been reported in areas of Panama that were previously considered no-risk."
+   },
+   {
     "level": 1,
     "title": "Global Dengue",
     "url": "https://wwwnc.cdc.gov/travel/notices/level1/dengue-global",
-    "date": "2026-11-10",
+    "date": "2026-12-16",
     "summary": "Dengue is a year-round risk in many parts of the world, with outbreaks commonly occurring every 2–5 years. Travelers to risk areas should prevent mosquito bites."
    },
    {
@@ -260,7 +267,7 @@
     "fr": "Paludisme",
     "en": "Malaria",
     "url": "https://www.cdc.gov/malaria/about/index.html",
-    "updated": "2025-04-23",
+    "updated": "2026-11-17",
     "text": [
      {
       "text": "CDC recommends that travelers going to certain areas of Panama take prescription medicine to prevent malaria. Depending on the medicine you take, you will need to start taking this medicine multiple days before your trip, as well as during and after your trip. Talk to your doctor about which malaria medication you should take."
@@ -275,10 +282,7 @@
       "bullet": "The indigenous provinces (comarcas indígena) of Emberá, Kuna Yala (also spelled Guna Yala) and Ngäbe-Buglé"
      },
      {
-      "bullet": "Rare cases in other parts of the country"
-     },
-     {
-      "bullet": "No malaria transmission in the Canal Zone or in Panama City (the capital)"
+      "bullet": "Rare cases in other parts of the country, including Panama City (the capital) and the Panama Canal, and the provinces of Coclé, Herrera, and Los Santos"
      },
      {
       "heading": "Drug resistance"
@@ -430,12 +434,12 @@
       "url": "https://www.cdc.gov/typhoid-fever/hcp/clinical-guidance/index.html"
      },
      {
-      "title": "Typhoid - CDC Yellow Book",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
+      "title": "Typhoid Vaccine Advice for Clinicians",
+      "url": "https://www.cdc.gov/typhoid-fever/hcp/vaccine-advice/index.html"
      },
      {
-      "title": "Typhoid fever vaccines licensed in the U.S.",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html#heading-gnoxw7klzd"
+      "title": "Typhoid - CDC Yellow Book",
+      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
      }
     ]
    },
@@ -481,8 +485,7 @@
    "areas": [
     "The provinces of Bocas del Toro, Chiriquí, Colón, Darién, Panamá, Panamá Oeste, and Veraguas",
     "The indigenous provinces (comarcas indígena) of Emberá, Kuna Yala (also spelled Guna Yala) and Ngäbe-Buglé",
-    "Rare cases in other parts of the country",
-    "No malaria transmission in the Canal Zone or in Panama City (the capital)"
+    "Rare cases in other parts of the country, including Panama City (the capital) and the Panama Canal, and the provinces of Coclé, Herrera, and Los Santos"
    ],
    "species": [
     "P. vivax (97%)",
@@ -491,7 +494,7 @@
    "drugResistance": [
     "Chloroquine (east of the Panama Canal)"
    ],
-   "updated": "2025-04-23",
+   "updated": "2026-11-17",
    "text": [
     {
      "text": "CDC recommends that travelers going to certain areas of Panama take prescription medicine to prevent malaria. Depending on the medicine you take, you will need to start taking this medicine multiple days before your trip, as well as during and after your trip. Talk to your doctor about which malaria medication you should take."
@@ -506,10 +509,7 @@
      "bullet": "The indigenous provinces (comarcas indígena) of Emberá, Kuna Yala (also spelled Guna Yala) and Ngäbe-Buglé"
     },
     {
-     "bullet": "Rare cases in other parts of the country"
-    },
-    {
-     "bullet": "No malaria transmission in the Canal Zone or in Panama City (the capital)"
+     "bullet": "Rare cases in other parts of the country, including Panama City (the capital) and the Panama Canal, and the provinces of Coclé, Herrera, and Los Santos"
     },
     {
      "heading": "Drug resistance"

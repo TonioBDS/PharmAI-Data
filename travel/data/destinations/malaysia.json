@@ -302,7 +302,7 @@
     "level": 1,
     "title": "Global Dengue",
     "url": "https://wwwnc.cdc.gov/travel/notices/level1/dengue-global",
-    "date": "2026-11-10",
+    "date": "2026-12-16",
     "summary": "Dengue is a year-round risk in many parts of the world, with outbreaks commonly occurring every 2–5 years. Travelers to risk areas should prevent mosquito bites."
    },
    {
@@ -656,12 +656,12 @@
       "url": "https://www.cdc.gov/typhoid-fever/hcp/clinical-guidance/index.html"
      },
      {
-      "title": "Typhoid - CDC Yellow Book",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
+      "title": "Typhoid Vaccine Advice for Clinicians",
+      "url": "https://www.cdc.gov/typhoid-fever/hcp/vaccine-advice/index.html"
      },
      {
-      "title": "Typhoid fever vaccines licensed in the U.S.",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html#heading-gnoxw7klzd"
+      "title": "Typhoid - CDC Yellow Book",
+      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
      }
     ]
    },
@@ -965,7 +965,7 @@
  "diplomatie": {
   "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/malaisie",
   "healthUrl": "https://www.diplomatie.gouv.fr/fr/information-par-pays/malaisie/conseils-aux-voyageurs-sante",
-  "updated": "2026-09-15",
+  "updated": "2026-11-27",
   "topics": [
    "Chikungunya",
    "Dengue",
@@ -1157,10 +1157,10 @@
     "text": "Grippe aviaire ou zoonotique"
    },
    {
-    "p": "Le terme regroupe l’ensemble des infections de type grippal causées par différents virus influenza d’origine animale (oiseaux sauvages, volailles, porcs). La survenue de cas chez l’être humain est exceptionnelle. La transmission résulte soit d’un contact direct notamment avec les sécrétions respiratoires et les matières fécales des animaux malades, soit de façon indirecte par l’exposition à des matières contaminées. Les symptômes sont similaires à ceux de la grippe saisonnière (fièvre, toux, courbatures…) mais peuvent se compliquer de difficultés respiratoires, de troubles digestifs, d’atteintes neurologiques, voire de décès."
+    "p": "Le terme regroupe l’ensemble des infections de type grippal causées par différents virus influenza d’origine animale (oiseaux sauvages, volailles, porcs). La survenue de cas chez l’être humain est exceptionnelle. La transmission résulte soit d’un contact direct notamment avec les sécrétions respiratoires et les matières fécales des animaux malades, soit de façon indirecte par l’exposition à des matières contaminées. Les symptômes sont similaires à ceux de la grippe saisonnière (fièvre, toux, courbatures, yeux rouges…) mais peuvent se compliquer de difficultés respiratoires, de troubles digestifs, d’atteintes neurologiques, voire de décès."
    },
    {
-    "p": "Pour plus d’informations, consulter la rubrique risques sanitaires."
+    "p": "Pour plus d’informations, consulter la rubrique risques sanitaires dans les Informations pratiques."
    },
    {
     "h": 5,

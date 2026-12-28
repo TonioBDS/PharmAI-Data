@@ -364,12 +364,12 @@
       "url": "https://www.cdc.gov/typhoid-fever/hcp/clinical-guidance/index.html"
      },
      {
-      "title": "Typhoid - CDC Yellow Book",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
+      "title": "Typhoid Vaccine Advice for Clinicians",
+      "url": "https://www.cdc.gov/typhoid-fever/hcp/vaccine-advice/index.html"
      },
      {
-      "title": "Typhoid fever vaccines licensed in the U.S.",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html#heading-gnoxw7klzd"
+      "title": "Typhoid - CDC Yellow Book",
+      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
      }
     ]
    },
@@ -663,7 +663,7 @@
  "diplomatie": {
   "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/belize",
   "healthUrl": "https://www.diplomatie.gouv.fr/fr/information-par-pays/belize/conseils-aux-voyageurs-sante",
-  "updated": "2026-09-15",
+  "updated": "2026-11-29",
   "topics": [
    "Chikungunya",
    "Dengue",

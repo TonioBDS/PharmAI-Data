@@ -115,6 +115,13 @@
   "packingUrl": "https://wwwnc.cdc.gov/travel/destinations/honduras/traveler/packing-list",
   "notices": [
    {
+    "level": 2,
+    "title": "Chikungunya in Honduras",
+    "url": "https://wwwnc.cdc.gov/travel/notices/level2/chikungunya-honduras",
+    "date": "2026-11-25",
+    "summary": "There is an outbreak of chikungunya in El Paraíso, Honduras. You can protect yourself by preventing mosquito bites."
+   },
+   {
     "level": 1,
     "title": "Global Measles",
     "url": "https://wwwnc.cdc.gov/travel/notices/level1/measles-globe",
@@ -399,7 +406,7 @@
     "references": [
      {
       "title": "Clinical Guidance for Typhoid Fever and Paratyphoid Fever",
-      "url": "https://www.cdc.gov/typhoid-fever/hcp/clinical-guidance/index.html"
+      "url": "https://www.cdc.gov/typhoid-fever/hcp/vaccine-advice/index.html"
      },
      {
       "title": "Typhoid - CDC Yellow Book",

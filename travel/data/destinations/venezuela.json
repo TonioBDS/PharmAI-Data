@@ -299,6 +299,13 @@
   "packingUrl": "https://wwwnc.cdc.gov/travel/destinations/venezuela/traveler/packing-list",
   "notices": [
    {
+    "level": 2,
+    "title": "Yellow Fever in Venezuela",
+    "url": "https://wwwnc.cdc.gov/travel/notices/level2/yellow-fever-venezuela",
+    "date": "2026-12-02",
+    "summary": "The Venezuelan Ministry of Health has reported cases of yellow fever in La Guaira, where vaccine was previously not recommended. Travelers to La Guaira are now recommended to get vaccinated against yellow fever."
+   },
+   {
     "level": 1,
     "title": "Global Measles",
     "url": "https://wwwnc.cdc.gov/travel/notices/level1/measles-globe",
@@ -601,12 +608,12 @@
       "url": "https://www.cdc.gov/typhoid-fever/hcp/clinical-guidance/index.html"
      },
      {
-      "title": "Typhoid - CDC Yellow Book",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
+      "title": "Typhoid Vaccine Advice for Clinicians",
+      "url": "https://www.cdc.gov/typhoid-fever/hcp/vaccine-advice/index.html"
      },
      {
-      "title": "Typhoid fever vaccines licensed in the U.S.",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html#heading-gnoxw7klzd"
+      "title": "Typhoid - CDC Yellow Book",
+      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
      }
     ]
    },
@@ -1029,7 +1036,7 @@
  "diplomatie": {
   "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/venezuela",
   "healthUrl": "https://www.diplomatie.gouv.fr/fr/information-par-pays/venezuela/conseils-aux-voyageurs-sante",
-  "updated": "2026-09-15",
+  "updated": "2026-11-18",
   "topics": [
    "Chikungunya",
    "Dengue",

@@ -118,7 +118,7 @@
     "level": 2,
     "title": "Global Polio",
     "url": "https://wwwnc.cdc.gov/travel/notices/level2/global-polio",
-    "date": "2026-09-23",
+    "date": "2026-12-09",
     "summary": "Some international destinations have circulating poliovirus. Before any international travel, make sure you are up to date on your polio vaccines."
    },
    {
@@ -458,12 +458,12 @@
       "url": "https://www.cdc.gov/typhoid-fever/hcp/clinical-guidance/index.html"
      },
      {
-      "title": "Typhoid - CDC Yellow Book",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
+      "title": "Typhoid Vaccine Advice for Clinicians",
+      "url": "https://www.cdc.gov/typhoid-fever/hcp/vaccine-advice/index.html"
      },
      {
-      "title": "Typhoid fever vaccines licensed in the U.S.",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html#heading-gnoxw7klzd"
+      "title": "Typhoid - CDC Yellow Book",
+      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
      }
     ]
    },
@@ -829,7 +829,7 @@
  "diplomatie": {
   "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/benin",
   "healthUrl": "https://www.diplomatie.gouv.fr/fr/information-par-pays/benin/conseils-aux-voyageurs-sante",
-  "updated": "2026-09-15",
+  "updated": "2026-12-07",
   "topics": [
    "Chikungunya",
    "Dengue",
@@ -886,7 +886,7 @@
     "p": "Des vaccinations complémentaires peuvent être nécessaires :"
    },
    {
-    "li": "Fièvre jaune : la vaccination contre la fièvre jaune est obligatoire pour entrer au Bénin. Le vaccin est désormais valide à vie. Il est impératif de se faire vacciner avant le départ dans un centre agréé ;"
+    "li": "Fièvre jaune : La vaccination contre la fièvre jaune est fortement recommandée ;"
    },
    {
     "li": "Hépatite A : en fonction des conditions et de la durée de séjour ;"
@@ -905,9 +905,6 @@
    },
    {
     "li": "Hépatite B : en cas de séjours fréquents ou prolongés."
-   },
-   {
-    "p": "Veiller à avoir avec soi son carnet de vaccination et à garder une copie à distance facilement récupérable par voie électronique, en cas de perte ou détérioration. Le carnet de vaccination peut être demandé pour vérification à l’arrivée dans le pays."
    },
    {
     "p": "Il est donc conseillé de consulter son médecin traitant ou un centre de vaccinations internationales (médecine des voyages) suffisamment de temps avant le voyage."

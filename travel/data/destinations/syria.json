@@ -358,12 +358,12 @@
       "url": "https://www.cdc.gov/typhoid-fever/hcp/clinical-guidance/index.html"
      },
      {
-      "title": "Typhoid - CDC Yellow Book",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
+      "title": "Typhoid Vaccine Advice for Clinicians",
+      "url": "https://www.cdc.gov/typhoid-fever/hcp/vaccine-advice/index.html"
      },
      {
-      "title": "Typhoid fever vaccines licensed in the U.S.",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html#heading-gnoxw7klzd"
+      "title": "Typhoid - CDC Yellow Book",
+      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
      }
     ]
    },
@@ -605,13 +605,11 @@
  "diplomatie": {
   "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/syrie",
   "healthUrl": "https://www.diplomatie.gouv.fr/fr/information-par-pays/syrie/conseils-aux-voyageurs-sante",
-  "updated": "2026-09-15",
+  "updated": "2026-12-09",
   "topics": [
-   "Poliomyélite",
-   "Paludisme",
-   "Coronavirus MERS-CoV",
    "Choléra",
    "Fièvre typhoïde",
+   "Poliomyélite",
    "Rage"
   ],
   "blocks": [
@@ -626,6 +624,9 @@
     "p": "Pour plus d'information, consulter la rubrique \"La santé en voyage\"."
    },
    {
+    "p": "Le système de santé en Syrie demeure très dégradé en raison des conséquences du conflit. Les capacités de prise en charge des établissements hospitaliers sont fortement réduites et l’accès aux soins reste difficile sur la majeure partie du territoire. La dégradation des conditions sanitaires et d’hygiène favorise par ailleurs la résurgence de maladies infectieuses à potentiel épidémique, notamment la poliomyélite et la rougeole."
+   },
+   {
     "h": 4,
     "text": "Frais d’hospitalisation et dépenses de santé"
    },
@@ -633,17 +634,7 @@
     "p": "Afin de faire face aux frais d’hospitalisation et aux dépenses de santé, parfois très élevés à l’étranger, il est impératif de disposer d’un contrat d’assistance ou d’une assurance permettant de couvrir tous les frais médicaux (dont la chirurgie et l’hospitalisation) et de rapatriement sanitaire, au risque de ne pas avoir accès aux soins, y compris en cas d’urgence vitale. Ces frais ne pourront en aucun cas être pris en charge par l’ambassade de France sur place."
    },
    {
-    "h": 5,
-    "text": "Poliomyélite"
-   },
-   {
-    "p": "La poliomyélite est une maladie très contagieuse due à un virus, transmis principalement par l’intermédiaire d’eau souillée et d’aliments contaminés par les selles. Après une incubation de quelques jours, l’infection est souvent bénigne voire asymptomatique mais dans de rares cas, elle peut entraîner une paralysie aiguë parfois irréversible, notamment des membres inférieurs. La paralysie des muscles respiratoires peut être mortelle. Il n’existe pas de traitement curatif et seulement des soins symptomatiques. La prévention repose sur la vaccination."
-   },
-   {
-    "p": "Pour plus d’informations, consulter le site de l'Organisation mondiale de la Santé et le site de l'Institut Pasteur."
-   },
-   {
-    "p": "Le système de santé en Syrie est totalement déstructuré depuis 2011. Du fait des nombreuses coupures d’électricité, les hôpitaux ne peuvent plus fonctionner correctement et sont dans l’incapacité de soigner les patients. Les mauvaises conditions d’hygiène sont à l’origine de la réapparition de nouvelles épidémies (poliomyélite notamment)."
+    "p": "Compte tenu de la dégradation sécuritaire en Syrie ainsi que des restrictions des conseils aux voyageurs, les contrats d’assurance et d’assistance peuvent exclure toute prise en charge en Syrie. Il est impératif de vérifier, avant le départ, l’étendue des garanties souscrites. En l’absence de couverture adaptée, l’accès aux soins, y compris en cas d’urgence, peut s’avérer difficile et entrainer des frais importants."
    },
    {
     "h": 4,
@@ -681,52 +672,6 @@
     "text": "Risques sanitaires"
    },
    {
-    "h": 4,
-    "text": "Maladies transmises par les moustiques"
-   },
-   {
-    "h": 5,
-    "text": "Paludisme"
-   },
-   {
-    "p": "Le paludisme (ou malaria) est une maladie parasitaire transmise par piqûres de moustiques infectés. Les formes bénignes associent des symptômes de type grippal : fièvre, frissons, fatigue, maux de tête, courbatures, vomissements. Des formes graves potentiellement mortelles peuvent survenir d’emblée ou en l’absence de traitement (confusion, convulsions, difficultés à respirer, jaunisse, saignements anormaux). En cas de survenue de symptômes pendant un séjour à l’étranger ou dans les semaines qui suivent le retour, il est nécessaire de consulter rapidement un médecin."
-   },
-   {
-    "p": "La prévention du paludisme repose sur la protection contre les piqûres de moustiques et la prise d’un traitement préventif. Avant tout séjour en zone d’endémie, il est recommandé de consulter son médecin traitant ou un médecin spécialisé en médecine des voyages."
-   },
-   {
-    "p": "Pour plus d’informations, consulter la rubrique risques sanitaires."
-   },
-   {
-    "h": 4,
-    "text": "Autres maladies"
-   },
-   {
-    "h": 5,
-    "text": "Coronavirus MERS-CoV"
-   },
-   {
-    "p": "Les coronavirus sont une vaste famille de virus susceptibles de provoquer un large éventail de maladies chez l’humain, du rhume banal jusqu’à une atteinte respiratoire sévère. Concernant le Mers CoV, la présentation la plus fréquente associe de la fièvre et une infection pulmonaire qui peut être sévère. Des formes mortelles sont possibles. Il n’existe pas de vaccin."
-   },
-   {
-    "p": "Les mesures classiques d’hygiène sont recommandées :"
-   },
-   {
-    "li": "Se laver régulièrement les mains à l’eau et au savon ou avec une solution hydro-alcoolique ;"
-   },
-   {
-    "li": "Éviter le contact avec les animaux en particulier avec les chameaux et les dromadaires ainsi que la consommation de viande de chameau ou lait de chamelle ;"
-   },
-   {
-    "li": "Éviter les grands rassemblements ainsi que tout contact rapproché avec des personnes malades."
-   },
-   {
-    "p": "En cas de survenue de forte fièvre, de toux et/ou de difficultés respiratoires, y compris après le retour consulter un médecin en urgence ou contacter le Samu (15)."
-   },
-   {
-    "p": "Pour toute information complémentaire, consulter la rubrique risques sanitaires ainsi que les sites internet du ministère de la santé et de l’Organisation mondiale de la Santé."
-   },
-   {
     "h": 5,
     "text": "Choléra"
    },
@@ -751,6 +696,16 @@
    },
    {
     "p": "Pour plus d’informations, consulter le site de l'Institut Pasteur."
+   },
+   {
+    "h": 5,
+    "text": "Poliomyélite"
+   },
+   {
+    "p": "La poliomyélite est une maladie très contagieuse due à un virus, transmis principalement par l’intermédiaire d’eau souillée et d’aliments contaminés par les selles. Après une incubation de quelques jours, l’infection est souvent bénigne voire asymptomatique mais dans de rares cas, elle peut entraîner une paralysie aiguë parfois irréversible, notamment des membres inférieurs. La paralysie des muscles respiratoires peut être mortelle. Il n’existe pas de traitement curatif et seulement des soins symptomatiques. La prévention repose sur la vaccination."
+   },
+   {
+    "p": "Pour plus d’informations, consulter le site de l'Organisation mondiale de la Santé et le site de l'Institut Pasteur."
    },
    {
     "h": 5,

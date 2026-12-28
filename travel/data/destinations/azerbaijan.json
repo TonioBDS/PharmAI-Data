@@ -536,7 +536,7 @@
  "diplomatie": {
   "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/azerbaidjan",
   "healthUrl": "https://www.diplomatie.gouv.fr/fr/information-par-pays/azerbaidjan/conseils-aux-voyageurs-sante",
-  "updated": "2026-11-14",
+  "updated": "2026-12-11",
   "topics": [
    "Paludisme",
    "Fièvre typhoïde",
@@ -655,10 +655,10 @@
     "text": "Grippe aviaire ou zoonotique"
    },
    {
-    "p": "Le terme regroupe l’ensemble des infections de type grippal causées par différents virus influenza d’origine animale (oiseaux sauvages, volailles, porcs). La survenue de cas chez l’être humain est exceptionnelle. La transmission résulte soit d’un contact direct notamment avec les sécrétions respiratoires et les matières fécales des animaux malades, soit de façon indirecte par l’exposition à des matières contaminées. Les symptômes sont similaires à ceux de la grippe saisonnière (fièvre, toux, courbatures…) mais peuvent se compliquer de difficultés respiratoires, de troubles digestifs, d’atteintes neurologiques, voire de décès."
+    "p": "Le terme regroupe l’ensemble des infections de type grippal causées par différents virus influenza d’origine animale (oiseaux sauvages, volailles, porcs). La survenue de cas chez l’être humain est exceptionnelle. La transmission résulte soit d’un contact direct notamment avec les sécrétions respiratoires et les matières fécales des animaux malades, soit de façon indirecte par l’exposition à des matières contaminées. Les symptômes sont similaires à ceux de la grippe saisonnière (fièvre, toux, courbatures, yeux rouges…) mais peuvent se compliquer de difficultés respiratoires, de troubles digestifs, d’atteintes neurologiques, voire de décès."
    },
    {
-    "p": "Pour plus d’informations, consulter la rubrique risques sanitaires."
+    "p": "Pour plus d’informations, consulter la rubrique risques sanitaires dans les Informations pratiques."
    },
    {
     "h": 5,

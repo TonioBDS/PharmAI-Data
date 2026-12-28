@@ -299,6 +299,13 @@
   "packingUrl": "https://wwwnc.cdc.gov/travel/destinations/madagascar/traveler/packing-list",
   "notices": [
    {
+    "level": 2,
+    "title": "Global Polio",
+    "url": "https://wwwnc.cdc.gov/travel/notices/level2/global-polio",
+    "date": "2026-12-09",
+    "summary": "Some international destinations have circulating poliovirus. Before any international travel, make sure you are up to date on your polio vaccines."
+   },
+   {
     "level": 1,
     "title": "Global Measles",
     "url": "https://wwwnc.cdc.gov/travel/notices/level1/measles-globe",
@@ -543,6 +550,34 @@
     ]
    },
    {
+    "id": "polio",
+    "fr": "Poliomyélite",
+    "en": "Polio",
+    "url": "https://www.cdc.gov/polio/vaccines/international-travelers.html",
+    "updated": null,
+    "text": [
+     {
+      "text": "In Madagascar, poliovirus has been identified in the past year."
+     },
+     {
+      "text": "Travelers to Madagascar are at increased risk of exposure to poliovirus."
+     },
+     {
+      "text": "Vaccine recommendations: Adults traveling to Madagascar who received a complete polio vaccination series as children may receive a single lifetime booster dose of inactivated polio vaccine; travelers who are unvaccinated or not fully vaccinated should receive a complete polio vaccination series before travel. Children who are not fully vaccinated will be considered for an accelerated vaccination schedule."
+     }
+    ],
+    "references": [
+     {
+      "title": "Polio - CDC Yellow Book",
+      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/poliomyelitis.html"
+     },
+     {
+      "title": "Polio Vaccination for International Travelers",
+      "url": "https://www.cdc.gov/polio/vaccines/international-travelers.html"
+     }
+    ]
+   },
+   {
     "id": "rabies",
     "fr": "Rage",
     "en": "Rabies",
@@ -592,12 +627,12 @@
       "url": "https://www.cdc.gov/typhoid-fever/hcp/clinical-guidance/index.html"
      },
      {
-      "title": "Typhoid - CDC Yellow Book",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
+      "title": "Typhoid Vaccine Advice for Clinicians",
+      "url": "https://www.cdc.gov/typhoid-fever/hcp/vaccine-advice/index.html"
      },
      {
-      "title": "Typhoid fever vaccines licensed in the U.S.",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html#heading-gnoxw7klzd"
+      "title": "Typhoid - CDC Yellow Book",
+      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
      }
     ]
    },

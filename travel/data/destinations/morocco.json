@@ -208,6 +208,13 @@
   "notices": [
    {
     "level": 1,
+    "title": "Diphtheria in Africa",
+    "url": "https://wwwnc.cdc.gov/travel/notices/level1/diphtheria-sub-saharan-africa",
+    "date": "2026-12-08",
+    "summary": "There are outbreaks of diphtheria in several countries in Africa. Vaccination against diphtheria is essential to protect against the disease."
+   },
+   {
+    "level": 1,
     "title": "Global Measles",
     "url": "https://wwwnc.cdc.gov/travel/notices/level1/measles-globe",
     "date": "2025-05-28",
@@ -426,12 +433,12 @@
       "url": "https://www.cdc.gov/typhoid-fever/hcp/clinical-guidance/index.html"
      },
      {
-      "title": "Typhoid - CDC Yellow Book",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
+      "title": "Typhoid Vaccine Advice for Clinicians",
+      "url": "https://www.cdc.gov/typhoid-fever/hcp/vaccine-advice/index.html"
      },
      {
-      "title": "Typhoid fever vaccines licensed in the U.S.",
-      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html#heading-gnoxw7klzd"
+      "title": "Typhoid - CDC Yellow Book",
+      "url": "https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/typhoid-and-paratyphoid-fever.html"
      }
     ]
    },
@@ -651,7 +658,7 @@
  "diplomatie": {
   "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/maroc",
   "healthUrl": "https://www.diplomatie.gouv.fr/fr/information-par-pays/maroc/conseils-aux-voyageurs-sante",
-  "updated": "2026-09-15",
+  "updated": "2026-11-18",
   "topics": [
    "Fièvre typhoïde",
    "Leishmaniose",
